@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Country</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+</head>
+
+<body>
+    <div class="row">
+        <div class="col-4"></div>
+        <div class="col-4">
+            <center>
+                <div class="container p-5 bg-primary w-200 h-100 rounded-3">
+                    <input type="text" placeholder="Enter Your Country" class=" form-control m-2" id="country"><br>
+                    <button class="btn btn-dark" onclick="search()">Submit</button>
+                </div>
+            </center>
+        </div>
+        <div class="col-4"></div>
+    </div>
+    <div class="row">
+        <div class="col" id="result"></div>
+        <div class="col" id="img"></div>
+    </div>
+
+    <script>
+
+        function search(){
+            //let country_name = document.getElementById('country').value
+            //Or
+            country_name=country.value
+            console.log(country_name);
+
+            fetch(`https://restcountries.com/v3.1/name/${country_name}?fullText=true`)
+            .then(response => response.json())
+            .then(data => displayContent(data))
+            .catch(error =>{
+                alert('Failed to fetch the country')
+            })   
+        }
+
+        function displayContent(data){
+            //imp 
+            capital = data[0].capital;
+            flag = data[0].flags.png;
+            name= data[0].name.common;
+            content = data[0].flags.alt;
+            currencies = Object.values(data[0].currencies)[0].name;
+            region = data[0].region;
+            coatOfArms = data[0].coatOfArms.svg;
+
+             let htmldata =
+            `
+            <center>
+            <div class="card" style="width:18rem;">
+                <img src="${flag}" alt="" class="card-img-top">
+
+                <div class="card-body">
+                    <h5 class="card-tilte text-center">${name}</h5>
+                    <p class="card-text">${content}</p>
+                </div>
+                
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item"><b>Capital :</b> ${capital}</li>
+                        <li class="list-group-item"><b>Currencies :</b> ${currencies}</li>
+                        <li class="list-group-item"><b>Region :</b> ${region}</li>
+                    </ul>
+            </div>
+        </center>
+         `
+          document.getElementById('result').innerHTML = htmldata;
+
+         let htmldataOne = `
+         <center>
+        <div class="card" style="width:18rem;">
+        <img src ="${coatOfArms}" class ="card-img-top" alt="...">
+    </div>
+</center>
+        `
+        document.getElementById('img').innerHTML = htmldataOne
+        
+        }
+    </script>
+</body>
+
+</html>
